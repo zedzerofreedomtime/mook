@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💜 ขอโทษนะมุก 💜</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(120deg, #f8d7ff, #e0b3ff, #bfeaff);
+        text-align: center;
+        color: #5e4b8b;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 2.5rem;
+        text-shadow: 2px 2px #fff;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h2 {
+        font-weight: normal;
+        color: #8e6bb3;
+        margin-top: 10px;
+        font-size: 1.2rem;
+        animation: fadeIn 3s ease-in;
+    }
+
+    .kuromi-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 300px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .kuromi-img {
+        width: 220px;
+        border-radius: 20px;
+        box-shadow: 0 0 15px #d18aff;
+        transition: transform 0.3s;
+    }
+
+    .kuromi-img:hover {
+        transform: scale(1.1);
+    }
+
+    .heart {
+        position: fixed;
+        font-size: 24px;
+        animation: floatUp 2s ease-out forwards;
+        z-index: 100;
+    }
+
+    @keyframes floatUp {
+        0% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 1.2rem;
+        background-color: rgba(255,255,255,0.7);
+        display: inline-block;
+        padding: 20px 25px;
+        border-radius: 15px;
+        box-shadow: 0 0 10px #ffc6ff;
+        max-width: 80%;
+        line-height: 1.8;
+    }
+
+    button, .music-btn {
+        background-color: #ffb6f9;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-size: 1rem;
+        color: #5e4b8b;
+        cursor: pointer;
+        margin-top: 25px;
+        transition: all 0.2s;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    button:hover, .music-btn:hover {
+        background-color: #ff9af7;
+        transform: translateY(-3px);
+    }
+
+    .music-btn {
+        background: linear-gradient(90deg, #ffbdf7, #bfeaff);
+        color: #5b478d;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .music-btn span {
+        font-size: 1.2rem;
+    }
+
+    .bg-heart {
+        position: absolute;
+        color: rgba(255,255,255,0.5);
+        font-size: 20px;
+        animation: floatSoft 10s infinite linear;
+    }
+
+    @keyframes floatSoft {
+        0% { transform: translateY(100vh); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>💜 ขอโทษนะหมุกมุก 💜</h1>
+<h2>จากใจคนที่อาจจะดื้อ และทำเธอเสียใจมากเกินไป</h2>
+
+<div class="kuromi-container">
+    <img src="https://img2.pic.in.th/pic/o38ou4.png" alt="Kuromi" id="kuromi" class="kuromi-img">
+</div>
+
+<div class="message" id="typed-text"></div>
+
+<button onclick="showHearts()">ให้อภัยเค้านะมุก 💖</button>
+
+<!-- 🎵 ปุ่มเพลงนี้สำหรับเธอ -->
+<a href="https://www.youtube.com/watch?v=Woh3ZJR2Isk&list=RDWoh3ZJR2Isk&start_radio=1" target="_blank" class="music-btn">
+    <span>🎵</span> เพลงนี้สำหรับเธอ 💜
+</a>
+
+<audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3eb6c61e42.mp3?filename=button-pressed-38129.mp3"></audio>
+
+<script>
+    const text = "หมุกมุก... เค้าขอโทษนะ ที่ชอบทำตัวงี่เง่า ทำให้เธอรู้สึกไม่โอเคหรือเสียใจ 💔 เค้ารู้ดีว่าบางทีพูดแรงไป แต่เค้าสัญญาว่าจะเป็นเด็กดีของเธอ และไม่อยากให้เธอหายไปไหนเลย 🥺💜 เค้าจะทำให้เธอยิ้มได้อีกครั้งนะ 💕";
+    let i = 0;
+    const speed = 60;
+    const typedText = document.getElementById('typed-text');
+
+    function typeWriter() {
+        if (i < text.length) {
+            typedText.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+    window.onload = typeWriter;
+
+    function showHearts() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.color = ['#ff9af7', '#ffbdf7', '#bfeaff', '#d7b2ff'][Math.floor(Math.random() * 4)];
+        heart.textContent = '💖';
+        document.body.appendChild(heart);
+        document.getElementById('clickSound').play();
+        setTimeout(() => heart.remove(), 2000);
+    }
+
+    const kuromi = document.getElementById('kuromi');
+    kuromi.addEventListener('mouseenter', () => {
+        for (let j = 0; j < 5; j++) setTimeout(showHearts, j * 200);
+    });
+
+    for (let k = 0; k < 15; k++) {
+        const bgHeart = document.createElement('div');
+        bgHeart.className = 'bg-heart';
+        bgHeart.style.left = Math.random() * 100 + 'vw';
+        bgHeart.style.top = Math.random() * 100 + 'vh';
+        bgHeart.style.animationDuration = (8 + Math.random() * 8) + 's';
+        bgHeart.textContent = '💜';
+        document.body.appendChild(bgHeart);
+    }
+
+    const colors = ['#a785e0', '#e78aff', '#8ec5ff', '#ffb6f9'];
+    let colorIndex = 0;
+    setInterval(() => {
+        typedText.style.color = colors[colorIndex];
+        colorIndex = (colorIndex + 1) % colors.length;
+    }, 2000);
+</script>
+
+</body>
+</html>
